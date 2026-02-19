@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Quiz 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #ffd1dc, #ffb6c1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200vh;
+}
+
+.card {
+    background: white;
+    border-radius: 26px;
+    padding: 28px;
+    width: 360px;
+    text-align: center;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.18);
+}
+
+h2 {
+    color: #ff4d6d;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 11px;
+    border-radius: 22px;
+    border: none;
+    cursor: pointer;
+    background: #f2f2f2;
+    font-size: 14px;
+}
+
+.option:hover {
+    background: #eaeaea;
+}
+
+.option:disabled {
+    cursor: default;
+}
+
+.next-btn {
+    margin-top: 18px;
+    padding: 9px 22px;
+    border-radius: 22px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    display: none;
+}
+
+.reaction {
+    margin-top: 14px;
+    padding: 12px;
+    background: #ffe6ee;
+    border-radius: 18px;
+    font-size: 14px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+img {
+    width: 100%;
+    border-radius: 18px;
+    margin-bottom: 14px;
+}
+
+#yesBtn {
+    background: #4CAF50;
+    color: white;
+    padding: 11px 22px;
+    border-radius: 22px;
+    border: none;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+#noBtn {
+    background: #f44336;
+    color: white;
+    padding: 11px 22px;
+    border-radius: 22px;
+    border: none;
+    position: relative;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="slide"></div>
+
+<script>
+let current = 0;
+
+const slides = [
+
+/* INTRO */
+{
+html: `
+<h2>Happiest Valentine’s Day, my love 💘</h2>
+<p>Now let’s test your love, shall we?</p>
+<button class="next-btn" style="display:block" onclick="nextSlide()">Next →</button>
+`
+},
+
+/* Q1 */
+{
+question: `
+<h2>What is my favourite nickname that you call me by?</h2>
+<button class="option" onclick="checkAnswer(this)">a.baby</button>
+<button class="option" data-correct="true" onclick="checkAnswer(this)">b.aadiiiii</button>
+<button class="option" onclick="checkAnswer(this)">c. My king</button>
+<button class="option" onclick="checkAnswer(this)">d. meri jaaaaaaan </button>
+`,
+right: "you know me so well and i’ll always be your aadi (my king was close, ilike it but you sdont cal mee thatt)🥺❤️",
+wrong: "but i’m your aadi no?🥺"
+},
+
+/* Q2 */
+{
+question: `
+<h2>What did i wear on our very first date?</h2>
+<button class="option" onclick="checkAnswer(this)">a. Olive green shirt, black jeans</button>
+<button class="option" onclick="checkAnswer(this)">b. Black sweatshirt</button>
+<button class="option" data-correct="true" onclick="checkAnswer(this)">c. Blue stripped shirt, black jeans</button>
+<button class="option" onclick="checkAnswer(this)">d. Kya farak padta hai jab main tumhaare dil mein hu?</button>
+`,
+right: "hmmm, im surprised you outdid a little by bebu😏",
+wrong: "id be dead if it was me😱"
+},
+
+/* Q3 */
+{
+question: `
+<h2>When was the first time we had sex?</h2>
+<button class="option" onclick="checkAnswer(this)">a. 23rd July 2024</button>
+<button class="option" onclick="checkAnswer(this)">b. 2nd july 2024</button>
+<button class="option" onclick="checkAnswer(this)">c. 18th Feb 2024</button>
+<button class="option" data-correct="true" onclick="checkAnswer(this)">d. 1st July 2024</button>
+`,
+right: "whoa what😳 i could’ve sworn you didn’t know this — and just for this, you know what your reward is😏😉🥰😘",
+wrong: "good to know that our first time didn’t matter to you😔😣😭" 
+},
+
+/* Q4 */
+{
+question: `
+<h2>What do you love about us the most?</h2>
+<button class="option" onclick="checkAnswer(this)">a. the sex👀😳</button>
+<button class="option" onclick="checkAnswer(this)">b. cuddles🥰😚</button>
+<button class="option" onclick="checkAnswer(this)">c. The babying and banter;)💗💕</button>
+<button class="option" data-correct="true" onclick="checkAnswer(this)">d. the manaofying pre, post, in, banter, the babied zone, and sex😭😚🥰🥰😳😳🫦</button>
+`,
+right: "yeah ofcourse you you cant live without both and mix, you forever naughty sassy girl🥰😳😳🫦",
+wrong: "iknow you wont get this wrong😏."
+},
+
+/* Q5 */
+{
+question: `
+<h2>*jiana sleeping like a baby🥰😚, satisfied and happy*after nakhre and tantrums😚💆🏻‍♀️. aadi : will you be my good girl and not misbehave baby? Do you Want some cuddles and me holding you leting you sleep on me..whos the most beautiful girl and a baby </h2>
+<button class="option" onclick="checkAnswer(this)">a. Yes i would be. All concious🤨</button>
+<button class="option" onclick="checkAnswer(this)">b. No wayy, abhi aur tang karungi aapkoo🫠🥱😵 </button>
+<button class="option" onclick="checkAnswer(this)">c. Noo, like a nakhre baby, unconscious 😴</button>
+<button class="option" data-correct="true" onclick="checkAnswer(this)">d. *mhhmmm, mhhh hmm comfort sounds like my babu she loves to be. Being a good girl and wanting all the love as she is in all comfort. (will ask me hen she wakes up and get fun, babied embarrassed once she wants answers and kind of knows the answers herself)*😭😚🥰🥰😳</button>
+`,
+right: "woaahh i didnt think you’d have a easy time choosing this one. Awwh im proud of you.😄😂😚 ",
+wrong: "ayeee, too embarrassed to choose the right one haah mybabyy babuu, mwwh😭😚😚"
+},
+
+/* Q6 */
+{
+question: `
+<h2>on which date did i first ever lift you? and you were like awhohhasbashsh 😫🥰ps:you thought i did it to show off, but i actually thought you needed it to not get your shoes wet, omds hint.😳</h2>
+<button class="option" onclick="checkAnswer(this)">a. on the stairs of phoenix mall coz you are a diva🥰😂</button>
+<button class="option" onclick="checkAnswer(this)">b. three stories as you wanted fun to be lifted up</button>
+<button class="option" data-correct="true" onclick="checkAnswer(this)">c. on the juhu beach when it was low tide and we were hopping over rocks after mwwh mwwwh😚🥰, ps; you liked my shoes and asked me if my shoes were og or not😂😭</button>
+<button class="option" onclick="checkAnswer(this)">d. you potato were too heavy to be lifted 😭😮‍💨😵</button>
+`,
+right: "ofcourse you remember it jaan, i dont trust your memory but i trust you to remember when your inner jia felt sassy",
+wrong: "id be dead if it was me😱🙄😒"
+},
+
+/* Q7 */
+{
+question: `
+<h2>What do you love doing in front of me(acitivty), with me just existing. ps: there are not enough things you like of me just existing, coz you always need attention 🙄😭😂 </h2>
+<button class="option" onclick="checkAnswer(this)">a. looking at me exist, admiring my face👀😳</button>
+<button class="option" onclick="checkAnswer(this)">b. watching me being silly🥰😚</button>
+<button class="option" onclick="checkAnswer(this)">c. me doing gym🤪, ps in the future you will when well do it together. than bang bang..</button>
+<button class="option" data-correct="true" onclick="checkAnswer(this)">d. you getting ready from nai nai to putting on clothes over your patnies and temptimg me all along my hottie😫🥰😳😳🫦, ill eat you you are too yummy🙂</button>
+`,
+right: "aaaah, there's my naughty smoking hot sassy girl and her choices🥰😳😳🫦. throwing you into bed right now, spread your legs cant cant hold back. ps: it should be all of the above🙄",
+wrong: "woah rare humility from my girl on this one😏, cmon ik you aint getting this wrong😂."
+},
+
+/* Q8 */
+{
+question: `
+<h2>time for some knowing yourself shall we🧐. what is the most uncontrallable urge of my girl, that has the highest possibility of her wanting it by hook or by crook regardless of circumstance😂😭😂</h2>
+<button class="option" onclick="checkAnswer(this)">a.when you miss me and are done with all the understanding for the day and miss the attention love and come out with an dangerous underlying passive agressive attitude , its both cute🥰😳 until it gets dangerous😅</button>
+<button class="option" data-correct="true" onclick="checkAnswer(this)">b.all the love and sex after that when she gets agitated and comes after to kill me🙂, coz im the one pineapple just existing 🙂, its like taming a aggressive tigress😂😭😮‍💨 then getting her all lovy dovy and a busy with all the love. eldest daughter of her house needs😭</button>
+<button class="option" onclick="checkAnswer(this)">c. mybaby cant go alone flawlessly on my exams😂😭</button>
+<button class="option" onclick="checkAnswer(this)">d. mwwwwwwwh, i wanna kiss you plz</button>
+`,
+right: "its okay, she is just a girl🥺❤️, please dont kill me in the pursuit tho, im just your boy too🥺",
+wrong: "ayeee, its fine all of the above was the answer my tigress😂. my potato, mwwh😚😳 "
+},
+
+/* Q9 */
+{
+question: `
+<h2>When was the first time answer of out favourite positions, it has change but what as the first🧐😳, option in pairs</h2>
+<button class="option" onclick="checkAnswer(this)">a. yours: cowgirl🥰, mine: cowgirl🥰😳</button>
+<button class="option" onclick="checkAnswer(this)">b. yours: backshots🫦, mine: backshots🍑</button>
+<button class="option" onclick="checkAnswer(this)">c. yours: stand fuck🫦, mine: missionary👀😳</button>
+<button class="option" data-correct="true" onclick="checkAnswer(this)">d. cowgirl🫦, mine: missionary👀😳</button>
+`,
+right: "whoa what😳, the right answer for me is everythig with you🥰 but yes in the very start it was that",
+wrong: "ayeee correct it then, now your second most favoruite is backshots ik😳🍑" 
+},
+
+/* Q10 */
+{
+question: `
+<h2>What did i love the most about you?🥰😳</h2>
+<button class="option" onclick="checkAnswer(this)">a. your passion towards family, god, religion and all your intrests, your determination is unbending🫡👩🏻💗</button>
+<button class="option" onclick="checkAnswer(this)">b. your movesss 😫 my baby is a born diva and a star. you move like an apsara, my apsara… and you’re so good at ittt. not just performing and stealing my heart, but choreographing, picking things up asap like it’s a cup of tea, and even teachinggg. i’m always flabbergasted at how quick you are. that’s a true diva right there, and i’m so lucky to have my multitalented girl 😚 is there anything you’re not good at when it comes to performing? 🧐YES! 	at not sucking, because you always deliver 😚✨</button>
+<button class="option" onclick="checkAnswer(this)">c. How flawlessly you put a front when it comes to organising and managing people, baby i see your backstage moods with me but i have never seen you miss putting up a show that has missed the marked or is not great in front of people. i havent told you enough but i respect this quality of yours so much!!🫡👸🏻 and never get tied of getting amazed by you. you inspire me meri jaaan.</button>
+<button class="option" onclick="checkAnswer(this)">d. How is your taste immaculate in everything?? like i dont remember one thing in which you are not straight up banger. fashion? check. music? check. style? check. pictures? check. vision for everything which does not compromise everyday things. like events, performances, colours, decoration. check check check and soooo much more. thats my babyyyy. im so proud just writing and in awe already, admiring youuu👸🏻💗🙇🏻.</button>
+
+<button class="option" onclick="checkAnswer(this)">e. don’t even get me started on your focus when you’re locked in on something you love… you be in your own little world looking all serious and pretty and i’m just there like wow… that’s really my girl 🥺✨.</button>
+
+<button class="option" onclick="checkAnswer(this)">f.the way you care about people so genuinely… even tho your exterior might be sassy and sometime shard ot get but your heart is so soft and warm and it’s one of the things i admire most about you fr, you always le tthe poeple you care about you know in your on unique way 🥺💗.</button>
+
+<button class="option" onclick="checkAnswer(this)">g.you learn things so fast it actually has me shook sometimes… be it cooking, dancing, leaning about people, places, things like okay my genius baby, shaant a little😭.</button>
+
+<button class="option" onclick="checkAnswer(this)">h. my favorite might be your random goofy moments when you drop the diva act and just be your cute little conserved silly self… when you enjoy goofying around but you cant give me that free pass of you laughing hah😂😂😂, you a allrounder my baby.</button>
+
+<button class="option" onclick="checkAnswer(this)">i. honestly… it’s the way you’re just unapologetically YOU. so real, so passionate, so naturally magnetic that draws people near you, you never have to act different when you enter a room, you are enough. that’s my girl right there.😚🌟
+</button>
+<button class="option" data-correct="true" onclick="checkAnswer(this)">j.ALL OF THE ABOVEEEE👸🏻🥰🫶🫠😫🙂 </button>
+`,
+right: "Ofcourse you did baby, this is only the tip of the iceberg😏🙂‍↔️🥰😚",
+wrong: "TRY AGAIN MY DIVAAA😫🧐😚"
+},
+
+
+
+
+
+/* FINAL */
+{
+html: `
+<h2>Will you be my Valentine? 💘</h2>
+<p>No seems a little shy</p>
+<button id="yesBtn" onclick="yes()">Yes</button>
+<button id="noBtn" onmouseover="runAway()">No</button>
+`
+}
+
+];
+
+function loadSlide() {
+    const s = slides[current];
+    if (s.html) {
+        document.getElementById("slide").innerHTML = s.html;
+    } else {
+        document.getElementById("slide").innerHTML =
+            s.question +
+            `<div class="reaction" id="reaction" style="display:none"></div>
+             <button class="next-btn" onclick="nextSlide()">Next →</button>`;
+    }
+}
+
+function nextSlide() {
+    current++;
+    loadSlide();
+}
+
+function checkAnswer(btn) {
+    const options = document.querySelectorAll(".option");
+    const reaction = document.getElementById("reaction");
+    const nextBtn = document.querySelector(".next-btn");
+
+    options.forEach(o => o.disabled = true);
+
+    options.forEach(o => {
+        if (o.dataset.correct === "true") {
+            o.innerHTML += " ✅";
+            o.style.background = "#d4f8d4";
+        }
+    });
+
+    if (!btn.dataset.correct) {
+        btn.innerHTML += " ❌";
+        btn.style.background = "#ffd6d6";
+        reaction.innerText = slides[current].wrong;
+    } else {
+        reaction.innerText = slides[current].right;
+    }
+
+    reaction.style.display = "block";
+    nextBtn.style.display = "inline-block";
+}
+
+function runAway() {
+    const no = document.getElementById("noBtn");
+    no.style.left = Math.random() * 120 + "px";
+    no.style.top = Math.random() * 80 + "px";
+}
+
+function yes() {
+    alert("Thank you so much! You made my day! 🥺❤️\n(You’ll be my alltime Valentine, thankyou and welcome 😉)");
+}
+
+loadSlide();
+</script>
+
+</body>
+</html>
